@@ -388,7 +388,7 @@
     ctx.fillStyle = '#93a4bd'; ctx.font = '400 18px Arial, sans-serif';
     ctx.fillText('Year-1 federal income tax estimate only — not tax advice. State tax, NIIT, SE tax and at-risk rules not modeled.', 56, 588);
     ctx.fillStyle = '#4fd1c5'; ctx.font = '700 19px Arial, sans-serif';
-    ctx.fillText('looda0608-art.github.io/str-loophole/', 56, 640);
+    ctx.fillText('loodatools.com/str-loophole/', 56, 640);
     return cv;
   }
 

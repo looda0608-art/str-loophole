@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://looda0608-art.github.io/str-loophole/sitemap.xml
+Sitemap: https://loodatools.com/str-loophole/sitemap.xml
