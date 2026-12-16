@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US Short-Term Rental Tax Loophole Checker — 7-Day Rule, Material Participation &amp; Year-1 Tax Savings (2026–2027)</title>
+<meta name="description" content="Free 2026–2027 STR loophole checker: does your short-term rental qualify to offset W-2 income? Checks the §469 7-day rule, §280A 14-day personal-use limit, the 7 material-participation tests (Temp. Reg. §1.469-5T(a)), 100% bonus depreciation from cost segregation, and the §461(l) excess-business-loss cap. No sign-up.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://looda0608-art.github.io/str-loophole/">
+<meta name="theme-color" content="#070d17">
+<meta name="author" content="STR Loophole Checker">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="US Short-Term Rental Tax Loophole Checker">
+<meta property="og:title" content="Short-Term Rental Tax Loophole Checker — 7-day rule, material participation &amp; Year-1 tax savings (2026–2027)">
+<meta property="og:description" content="Type in your rent, cost segregation %, hours and personal-use days. See whether your STR loss is non-passive, how much of it offsets W-2 income after §461(l), and the federal tax it saves.">
+<meta property="og:url" content="https://looda0608-art.github.io/str-loophole/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://looda0608-art.github.io/str-loophole/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="US Short-Term Rental Tax Loophole Checker — 7-day rule, personal use, material participation and Year-1 federal tax savings">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://looda0608-art.github.io/str-loophole/og.png">
+<meta name="twitter:title" content="Short-Term Rental Tax Loophole Checker (2026–2027)">
+<meta name="twitter:description" content="7-day rule + §280A personal use + 7 material participation tests + 100% bonus depreciation + §461(l) cap — check if your STR loss can offset W-2 pay.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070d17'/%3E%3Ctext x='16' y='23' font-size='17' font-weight='700' text-anchor='middle' fill='%234fd1c5' font-family='Arial,sans-serif'%3E%24%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=20261216191217">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://looda0608-art.github.io/str-loophole/#app",
+      "name": "US Short-Term Rental Tax Loophole Checker (2026–2027)",
+      "url": "https://looda0608-art.github.io/str-loophole/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Checks whether a short-term rental qualifies for the §469 STR loophole: average stay of 7 days or less (Treas. Reg. §1.469-1T(e)(3)(ii)(A)), no §280A personal-use residence, material participation under Temp. Reg. §1.469-5T(a) (spouse hours count), Year-1 100% bonus depreciation on cost-segregated components (OBBBA §70301), and the §461(l) excess business loss limit. Estimates the allowed loss and federal tax saving against W-2 income.",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "7-day average customer use test (total rental days ÷ number of bookings)",
+        "§280A personal-use residence check (greater of 14 days or 10% of rented days)",
+        "All 7 material participation tests with spouse hours included (§469(h)(5))",
+        "100% bonus depreciation on cost-segregated 5/7/15-year property (OBBBA §70301)",
+        "27.5-year residential building depreciation with mid-month convention",
+        "§461(l) excess business loss threshold 2026 $256,000 / $512,000 and 2027 $264,000 / $528,000",
+        "2026 and 2027 federal brackets, standard deduction, shareable link, PNG result card"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Web tools", "item": "https://looda0608-art.github.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Short-Term Rental Tax Loophole Checker", "item": "https://looda0608-art.github.io/str-loophole/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the short-term rental (STR) tax loophole?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A rental activity is passive by default under IRC §469(c)(2). But Treas. Reg. §1.469-1T(e)(3)(ii)(A) says a rental is not a rental activity at all when the average period of customer use is 7 days or less. It is then treated like any other trade or business: if you materially participate under one of the seven tests in Temp. Reg. §1.469-5T(a), the rental loss is non-passive and can offset W-2 and other non-passive income, subject to the §461(l) excess business loss limit." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the 7-day rule alone let me deduct the loss against W-2 income?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Clearing the 7-day rule only removes the automatic passive label. You still have to material participation — most owners rely on Test 1 (more than 500 hours), Test 3 (more than 100 hours and at least as much as any other individual, including cleaners, co-hosts and managers), or Test 5 (material participation in 5 of the prior 10 years). A spouse's hours count toward material participation under IRC §469(h)(5)." }
+        },
+        {
+          "@type": "Question",
+          "name": "How is the average period of customer use calculated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Total rental days in the year divided by the number of separate rentals (bookings). Vacant days and personal-use days are not in the numerator. The average is computed per property and per year; if the activity involves more than one class of property, each class's average is weighted by its share of gross rental income. One long winter booking can pull the annual average above 7 days and fail the test for the whole year." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the 14-day / 10% personal-use limit?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Under IRC §280A(d)(1), a dwelling unit is treated as your residence if your personal use exceeds the greater of 14 days or 10% of the days it is rented at a fair rental price. If so, §280A(c)(5) limits rental deductions to rental income — no loss can offset W-2 pay. And if the unit is used as a residence and rented fewer than 15 days, §280A(g) lets you exclude the rental income but allows no rental deductions." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does 100% bonus depreciation still apply in 2026 and 2027 for a rental property?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The One Big Beautiful Bill Act (§70301) made 100% additional first-year depreciation permanent under IRC §168(k) for qualified property acquired after January 19, 2025. A residential rental building is 27.5-year property and does not qualify, but a cost segregation study reclassifies roughly 20–30% of the building basis into 5-, 7- and 15-year property (appliances, carpeting, furniture, land improvements), which can be deducted in full in Year 1." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the §461(l) excess business loss limit cap the STR loss?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. For 2026 the §461(l) threshold is $256,000 single and $512,000 married filing jointly (Rev. Proc. 2025-32); for 2027 it is $264,000 and $528,000 (Rev. Proc. 2026-35). Loss above the threshold is disallowed this year and carried forward as an NOL. Wages are not business income, so a high salary does not raise the cap." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do my spouse's hours count toward material participation?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Under IRC §469(h)(5), a spouse's participation in the activity counts as the taxpayer's participation, even if the spouses file separately. Add both owners' hours together when testing the 100-hour and 500-hour thresholds." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a cost segregation study worth it for a short-term rental?",
+          "acceptedAnswer": { "@type": "Answer", "text": "It depends on the property and basis. A study allocates part of the building cost to shorter-lived components (5-year personal property, 15-year land improvements), and with 100% bonus depreciation those components are deducted in the year the property is placed in service. It costs a few thousand dollars and shifts depreciation earlier rather than creating a bigger total deduction over the life of the property — and part of the benefit may be recaptured on sale at ordinary rates (depreciation recapture under §1245/§1250)." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">$ STR Loophole Checker</a>
+    <nav>
+      <a href="#calculator">Calculator</a>
+      <a href="#rules">2026–2027 rules</a>
+      <a href="#how">Assumptions</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">IRC §469 · §280A · §461(l) · OBBBA §70301 100% bonus</p>
+    <h1>Does your short-term rental really qualify for the <span class="hl">STR tax loophole</span>?</h1>
+    <p class="lede">Three gates decide it: an average customer stay of <strong>7 days or less</strong>, personal use within the <strong>14-day / 10% limit</strong>, and <strong>material participation</strong> under one of seven tests. Clear all three and your Year-1 loss — supercharged by 100% bonus depreciation from cost segregation — can offset W-2 pay, up to the §461(l) cap.</p>
+    <div class="hero-meta">
+      <span>✓ Average stay ≤ 7 days (Reg. §1.469-1T(e)(3)(ii)(A))</span>
+      <span>✓ 7 material participation tests · spouse hours count</span>
+      <span>✓ 100% bonus depreciation (OBBBA) + cost segregation</span>
+      <span>✓ §461(l): $256K / $512K (2026) · $264K / $528K (2027)</span>
+      <span>✓ No sign-up · nothing leaves your browser</span>
+    </div>
+  </section>
+
+  <section id="calculator" class="calc" aria-labelledby="calcTitle">
+    <h2 id="calcTitle">Your numbers</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>You &amp; your income</h3>
+        <div class="row2">
+          <div class="field">
+            <label for="year">Tax year</label>
+            <select id="year">
+              <option value="2026">2026</option>
+              <option value="2027">2027</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="status">Filing status</label>
+            <select id="status">
+              <option value="MFJ">Married filing jointly</option>
+              <option value="Single">Single</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="wages">W-2 wages <span class="dim">(non-business income)</span></label>
+          <div class="money"><span>$</span><input id="wages" type="number" min="0" step="1000" value="250000" inputmode="numeric"></div>
+        </div>
+        <div class="field">
+          <label for="otherBiz">Other non-passive business income <span class="dim">(optional)</span></label>
+          <div class="money"><span>$</span><input id="otherBiz" type="number" min="0" step="1000" value="0" inputmode="numeric"></div>
+        </div>
+        <p class="hint">Standard deduction is applied automatically (2026: $32,200 MFJ / $16,100 single · 2027: $33,200 / $16,600). Federal income tax only — state tax, NIIT, SE tax, AMT and credits are not modeled.</p>
+      </div>
+
+      <div class="card">
+        <h3>The property &amp; the deal</h3>
+        <div class="field">
+          <label for="price">Purchase price <span class="dim">(land + building)</span></label>
+          <div class="money"><span>$</span><input id="price" type="number" min="0" step="5000" value="450000" inputmode="numeric"></div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="landPct">Land share of price (%)</label>
+            <input id="landPct" type="number" min="0" max="95" step="1" value="20" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="costSegPct">Cost segregation % of building</label>
+            <input id="costSegPct" type="number" min="0" max="100" step="1" value="25" inputmode="decimal">
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="bonus">Bonus depreciation</label>
+            <select id="bonus">
+              <option value="100">100% bonus (OBBBA, acquired after Jan 19, 2025)</option>
+              <option value="out">Elect out → 5-yr MACRS (20% Y1)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="monthPlaced">Month placed in service</label>
+            <select id="monthPlaced">
+              <option value="1">January</option><option value="2">February</option><option value="3">March</option>
+              <option value="4">April</option><option value="5">May</option><option value="6" selected>June</option>
+              <option value="7">July</option><option value="8">August</option><option value="9">September</option>
+              <option value="10">October</option><option value="11">November</option><option value="12">December</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="grossRent">Annual short-term rental revenue</label>
+            <div class="money"><span>$</span><input id="grossRent" type="number" min="0" step="1000" value="78000" inputmode="numeric"></div>
+          </div>
+          <div class="field">
+            <label for="opex">Annual operating expenses <span class="dim">(pre-depreciation)</span></label>
+            <div class="money"><span>$</span><input id="opex" type="number" min="0" step="1000" value="34000" inputmode="numeric"></div>
+          </div>
+        </div>
+        <p class="hint">Operating expenses include cleaning, platform fees, utilities, insurance, property tax, mortgage interest, repairs and supplies. A cost segregation study typically moves 20–30% of the building basis into 5/7/15-year property.</p>
+      </div>
+
+      <div class="card">
+        <h3>Gate 1 &amp; 2 · The 7-day rule and personal use</h3>
+        <div class="row2">
+          <div class="field">
+            <label for="avgStay">Average length of stay (days)</label>
+            <input id="avgStay" type="number" min="0" max="365" step="0.1" value="4.2" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="rentalDays">Days rented to guests</label>
+            <input id="rentalDays" type="number" min="0" max="366" step="1" value="200" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field">
+          <label for="personalDays">Personal-use days <span class="dim">(you, family, guests below fair rent, swaps)</span></label>
+          <input id="personalDays" type="number" min="0" max="366" step="1" value="10" inputmode="numeric">
+        </div>
+        <p class="hint">Average stay = total rental days ÷ number of separate bookings. The 7-day rule is met at <strong>7.0 days or less</strong>. Personal use is tested against the greater of 14 days or 10% of days rented at fair value (here: <span id="thresholdHint">20</span> days).</p>
+      </div>
+
+      <div class="card">
+        <h3>Gate 3 · Material participation</h3>
+        <div class="row2">
+          <div class="field">
+            <label for="youHours">Your hours in the activity</label>
+            <input id="youHours" type="number" min="0" step="5" value="180" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="spouseHours">Spouse's hours <span class="dim">(count under §469(h)(5))</span></label>
+            <input id="spouseHours" type="number" min="0" step="5" value="90" inputmode="decimal">
+          </div>
+        </div>
+        <div class="field">
+          <label for="otherMaxHours">Most hours by any other individual <span class="dim">(cleaner, co-host, manager)</span></label>
+          <input id="otherMaxHours" type="number" min="0" step="5" value="60" inputmode="decimal">
+        </div>
+        <div class="field checkline">
+          <label class="chk"><input type="checkbox" id="paidManager"> A paid property manager manages the activity</label>
+        </div>
+        <details class="adv">
+          <summary>Advanced · other tests (4, 5, 6)</summary>
+          <div class="field">
+            <label for="otherSpaHours">Hours in other significant participation activities</label>
+            <input id="otherSpaHours" type="number" min="0" step="10" value="0" inputmode="decimal">
+          </div>
+          <div class="field checkline">
+            <label class="chk"><input type="checkbox" id="prior5of10"> Test 5: materially participated in this activity in 5 of the prior 10 years</label>
+          </div>
+          <div class="field checkline">
+            <label class="chk"><input type="checkbox" id="personalService"> Test 6: personal service activity, 3 prior years</label>
+          </div>
+          <p class="hint">Investor time (shopping for the property, arranging financing, studying the strategy) does not count. What counts is operating work: guest communication, pricing, listing management, turnover coordination, maintenance, bookkeeping.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="resetBtn" class="btn ghost" type="button">Reset example</button>
+      <span class="dim small">Runs entirely in your browser · calculations update as you type</span>
+    </div>
+  </section>
+
+  <section id="results" class="results" aria-live="polite">
+    <div id="verdict" class="verdict">
+      <p id="verdictBig" class="verdict-big">—</p>
+      <p id="verdictSub" class="verdict-sub">—</p>
+    </div>
+
+    <div id="statGrid" class="stats"></div>
+
+    <div id="gateGrid" class="gates"></div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>Year-1 numbers</h3>
+        <div class="btns">
+          <button id="copyBtn" class="btn small" type="button">Copy summary</button>
+          <button id="linkBtn" class="btn small" type="button">Copy share link</button>
+          <button id="pngBtn" class="btn small primary" type="button">Download PNG card</button>
+          <span id="copyMsg" class="copymsg" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="tablewrap">
+        <table id="detailTable" class="tbl detail">
+          <thead><tr><th>Line</th><th>Amount</th></tr></thead>
+          <tbody id="detailBody"></tbody>
+        </table>
+      </div>
+      <p class="footnote">Federal income tax only. State tax, NIIT, SE tax, AMT, at-risk basis limits and credits are not included. Not tax advice.</p>
+    </div>
+
+    <div class="card">
+      <h3>All seven material participation tests (Temp. Reg. §1.469-5T(a))</h3>
+      <div class="tablewrap">
+        <table id="testTable" class="tbl tests">
+          <thead><tr><th>Test</th><th>Result</th><th>Your numbers</th></tr></thead>
+          <tbody id="testBody"></tbody>
+        </table>
+      </div>
+      <p class="footnote">You need to meet <strong>one</strong> of the seven tests. Tests 1, 3 and 5 are the strongest in an audit; Test 7 is facts-and-circumstances and the weakest.</p>
+    </div>
+
+    <div class="card">
+      <h3>What moves the needle</h3>
+      <div id="why" class="why"></div>
+      <div class="callout" id="callout"></div>
+    </div>
+  </section>
+
+  <section id="rules" class="rules card">
+    <h2>2026–2027 rules used in this calculator</h2>
+    <div class="tablewrap">
+      <table class="tbl">
+        <thead><tr><th>Item</th><th>2026</th><th>2027</th><th>Authority</th></tr></thead>
+        <tbody>
+          <tr><td>7-day rule (average customer use ≤ 7 days)</td><td colspan="2">Not a “rental activity” under §469 → material participation tests apply</td><td>Treas. Reg. §1.469-1T(e)(3)(ii)(A)</td></tr>
+          <tr><td>Material participation</td><td colspan="2">Any 1 of 7 tests: &gt;500 h · substantially all · &gt;100 h &amp; ≥ any other individual · SPA &gt;500 h · 5 of 10 years · personal service 3 years · facts &amp; circumstances</td><td>Temp. Reg. §1.469-5T(a); §469(h)(5) spouse hours</td></tr>
+          <tr><td>Personal-use / residence limit</td><td colspan="2">More than the greater of 14 days or 10% of days rented → §280A(c)(5) caps deductions at rental income; rented &lt;15 days &amp; residence → §280A(g)</td><td>IRC §280A(d)(1), (c)(5), (g)</td></tr>
+          <tr><td>100% bonus depreciation</td><td colspan="2">Permanent 100% for qualified property acquired after Jan 19, 2025 (recovery period ≤ 20 yrs: 5/7/15-yr cost-seg components)</td><td>OBBBA §70301; IRC §168(k); IRS Notice 2026-11</td></tr>
+          <tr><td>Residential rental building</td><td colspan="2">27.5-year straight line, mid-month convention — no bonus depreciation</td><td>IRC §168(e)(2)(A), (d)(2)</td></tr>
+          <tr><td>§461(l) excess business loss threshold — Single / MFJ</td><td>$256,000 / $512,000</td><td>$264,000 / $528,000</td><td>Rev. Proc. 2025-32 §4.31; 2026-35 §3.33</td></tr>
+          <tr><td>Standard deduction — MFJ / Single</td><td>$32,200 / $16,100</td><td>$33,200 / $16,600</td><td>Rev. Proc. 2025-32 §4.14; 2026-35 §3.15</td></tr>
+          <tr><td>Top of 24% bracket — MFJ / Single</td><td>$403,550 / $201,775</td><td>$416,650 / $208,325</td><td>Rev. Proc. 2025-32 §4.01; 2026-35 §3.01</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="how" class="how card">
+    <h2>How the calculator works</h2>
+    <ol class="steps">
+      <li><strong>Gate 1 — 7-day rule.</strong> If the average stay is 7 days or less, the unit is not a “rental activity,” so it is measured like any other trade or business. If it is more than 7 days, the loss is passive (unless you are a real estate professional): it is suspended, and only the §469(i) $25,000 active-participation allowance can offset other income — which phases out between $100,000 and $150,000 of MAGI.</li>
+      <li><strong>Gate 2 — personal use.</strong> Personal use above the greater of 14 days or 10% of rented days makes the unit a residence under §280A(d)(1), and deductions are limited to rental income. Your personal share of mortgage interest and property tax may still be deductible on Schedule A if you itemize.</li>
+      <li><strong>Gate 3 — material participation.</strong> Your hours plus your spouse's hours are tested against the seven tests in Temp. Reg. §1.469-5T(a). Test 3 (more than 100 hours and at least as much as any other individual — cleaner, co-host or manager included) is the usual path for a self-managed STR.</li>
+      <li><strong>Year-1 depreciation.</strong> Purchase price − land = building basis. Cost segregation % × building basis = 5/7/15-year property, deducted 100% in Year 1 under §168(k) (OBBBA §70301). The rest is 27.5-year straight-line residential rental property, using the mid-month convention for the month placed in service.</li>
+      <li><strong>§461(l) cap.</strong> If the loss is non-passive, it offsets W-2 income only up to the excess-business-loss threshold ($256K single / $512K MFJ in 2026; $264K / $528K in 2027). The excess is disallowed this year and carried forward as an NOL. W-2 wages are not business income, so a high salary never raises the cap.</li>
+      <li><strong>Federal tax saved.</strong> The 2026 or 2027 bracket table is applied to taxable income before and after the allowed loss (standard deduction). The difference is your Year-1 federal income tax saving.</li>
+    </ol>
+    <h3>Assumptions &amp; limits</h3>
+    <ul class="limits">
+      <li>Federal income tax only — no state income tax, NIIT, self-employment tax, AMT or credits. State conformity to bonus depreciation varies.</li>
+      <li>Assumes a qualified cost segregation study supports the cost-seg %. It also assumes you are at risk (cash and qualified nonrecourse real-estate debt count) and have enough tax basis for the loss.</li>
+      <li>The §461(l) computation is simplified to this one rental activity plus any other non-passive business income you enter. It does not model other passive activities, the §469(i) allowance for non-residence rentals beyond the simplified form, or real estate professional status.</li>
+      <li>Mid-month convention is applied to the 27.5-year building. The cost-seg property is assumed to be 5-year MACRS (20% Year 1) only when you elect out of bonus depreciation — an illustrative blend of 5/7/15-year classes.</li>
+      <li>Depreciation lowers basis and is recaptured on sale (ordinary rates on §1245 components; unrecaptured §1250 gain up to 25% on the building). Shifting depreciation earlier is a timing benefit, not a permanent exclusion.</li>
+      <li>Bonus depreciation requires the property to be “acquired” after January 19, 2025 (a written binding contract signed before January 20, 2025 does not qualify).</li>
+      <li>This is an educational estimate, not tax or legal advice. The substantive reclassification of a property as non-rental under the 7-day exception is an aggressive position the IRS watches closely — keep a contemporaneous log of hours, bookings and personal-use days, and confirm with a CPA.</li>
+    </ul>
+  </section>
+
+  <section id="faq" class="faq card">
+    <h2>Frequently asked questions</h2>
+    <details open>
+      <summary>What is the short-term rental (STR) tax loophole?</summary>
+      <p>A rental activity is passive by default under IRC §469(c)(2) — it can only offset passive income. Treas. Reg. §1.469-1T(e)(3)(ii)(A) carves out rentals whose average period of customer use is 7 days or less: they are not “rental activities” at all. The activity is then an ordinary trade or business, and if you materially participate under Temp. Reg. §1.469-5T(a), its loss is non-passive and can offset W-2 and other non-passive income — subject to the §461(l) cap.</p>
+    </details>
+    <details>
+      <summary>Does the 7-day rule alone let me deduct the loss against W-2 income?</summary>
+      <p>No. Passing the 7-day rule only removes the automatic passive label. You also need material participation — most owners rely on Test 1 (more than 500 hours), Test 3 (more than 100 hours and at least as much as any other individual, including cleaners, co-hosts and managers), or Test 5 (material participation in 5 of the prior 10 years). A spouse's hours count under IRC §469(h)(5).</p>
+    </details>
+    <details>
+      <summary>How is the average period of customer use calculated?</summary>
+      <p>Total rental days in the year ÷ the number of separate rentals (bookings). Vacant days and personal-use days are not in the numerator. It is computed per property and per year, and if the activity involves more than one class of property, each class's average is weighted by its share of gross rental income. One long winter booking can pull the annual average above 7 days and fail the test for the entire year.</p>
+    </details>
+    <details>
+      <summary>What is the 14-day / 10% personal-use limit?</summary>
+      <p>Under IRC §280A(d)(1), a dwelling unit is your residence if personal use exceeds the greater of 14 days or 10% of the days it is rented at a fair rental price. Then §280A(c)(5) caps rental deductions at rental income, so no loss offsets W-2 pay. If the unit is used as a residence and rented fewer than 15 days, §280A(g) excludes the rental income but allows no rental deductions. Maintenance days are not personal-use days if the main purpose of the stay is repairs.</p>
+    </details>
+    <details>
+      <summary>Does 100% bonus depreciation still apply in 2026 and 2027 for a rental?</summary>
+      <p>Yes. OBBBA §70301 made 100% additional first-year depreciation permanent under IRC §168(k) for qualified property acquired after January 19, 2025 (IRS Notice 2026-11). The 27.5-year residential building itself does not qualify, but a cost segregation study reclassifies roughly 20–30% of the building basis into 5-year personal property (appliances, carpeting, furniture) and 15-year land improvements (fencing, paving, landscaping), which can be deducted in full in Year 1.</p>
+    </details>
+    <details>
+      <summary>Does §461(l) cap how much STR loss can offset W-2 pay?</summary>
+      <p>Yes. For 2026 the excess-business-loss threshold is $256,000 single and $512,000 married filing jointly (Rev. Proc. 2025-32 §4.31); for 2027, $264,000 and $528,000 (Rev. Proc. 2026-35 §3.33). Loss above that is disallowed this year and carried forward as an NOL, usable up to 80% of taxable income in later years. Wages are not business income, so a high salary never raises the cap. OBBBA made §461(l) permanent.</p>
+    </details>
+    <details>
+      <summary>Do my spouse's hours count toward material participation?</summary>
+      <p>Yes. Under IRC §469(h)(5), a spouse's participation counts as the taxpayer's participation, even when the spouses file separately. Combine both owners' hours when testing the 100-hour and 500-hour thresholds.</p>
+    </details>
+    <details>
+      <summary>Is a cost segregation study worth it for a short-term rental?</summary>
+      <p>It depends on the property and the basis. A study shifts part of the building's depreciation to shorter-lived components and, with 100% bonus depreciation, deducts those components in the year the property is placed in service. It costs a few thousand dollars, does not increase total depreciation over the asset's life, and part of the benefit is recaptured on sale. Run the numbers with and without bonus depreciation before ordering a study.</p>
+    </details>
+  </section>
+
+  <section id="sources" class="sources card">
+    <h2>Sources</h2>
+    <ul>
+      <li>IRC §469(c)(2), (h)(5); Treas. Reg. §1.469-1T(e)(3)(ii)(A) — 7-day average period of customer use exception. <span class="dim">irs.gov/publications/p925</span></li>
+      <li>Temp. Reg. §1.469-5T(a) — the seven material participation tests; IRS Publication 925 and Form 8582 instructions (2026).</li>
+      <li>IRC §280A(d)(1), (c)(5), (g); IRS Publication 527 (2025) — personal use of a dwelling unit, 14-day / 10% limit, 14-day rule.</li>
+      <li>OBBBA §70301 (P.L. 119-21); IRC §168(k); IRS Notice 2026-11 — permanent 100% bonus depreciation for qualified property acquired after Jan 19, 2025. IRS Publication 527, Publication 5653 (Cost Segregation Audit Technique Guide, Rev. 2-2025).</li>
+      <li>Rev. Proc. 2025-32 §4.31 and Rev. Proc. 2026-35 §3.33 — §461(l) excess business loss threshold $256,000 / $512,000 (2026), $264,000 / $528,000 (2027).</li>
+      <li>Rev. Proc. 2025-32 §4.01, §4.14 (2026 brackets, standard deduction); Rev. Proc. 2026-35 §3.01, §3.15 (2027).</li>
+      <li>IRS Publication 527, Publication 946 — 27.5-year residential rental property, straight line, mid-month convention; §1245 / §1250 depreciation recapture.</li>
+    </ul>
+    <p class="disclaimer">This tool provides general information and estimates for educational purposes only. It is not tax, legal or accounting advice. The short-term rental loophole is a facts-and-circumstances position the IRS challenges regularly — consult a qualified tax professional before acting.</p>
+  </section>
+
+  <section class="more" aria-labelledby="moreTitle">
+    <h2 id="moreTitle">More free US tax calculators</h2>
+    <div class="moregrid">
+      <a href="https://looda0608-art.github.io/qbi-bonus-depreciation/">↘ QBI × 100% Bonus Depreciation — Dec vs Jan Equipment Purchase</a>
+      <a href="https://looda0608-art.github.io/cliffmap/">📉 CliffMap — every 2026 federal tax cliff</a>
+      <a href="https://looda0608-art.github.io/salt-bunching/">🇺🇸 SALT + Charitable Bunching 2-Year Optimizer</a>
+      <a href="https://looda0608-art.github.io/529-sgo-checker/">🚦 §25F Scholarship Tax Credit + 529 K-12 Checker</a>
+      <a href="https://looda0608-art.github.io/tax-harvest/">🌍 US Tax-Loss Harvesting Calculator</a>
+    </div>
+  </section>
+
+</main>
+
+    <!-- kmong-cta:start -->
+    <aside class="kmc" aria-label="크몽 실무 대행 안내">
+      <div class="kmc-in">
+        <span class="kmc-tag">Kmong · spreadsheet &amp; automation</span>
+        <p class="kmc-t">Want this as a spreadsheet, or a calculator of your own?</p>
+        <p class="kmc-d">Excel &amp; Google Sheets automation · from ₩15,000 · revisions included</p>
+      </div>
+      <div class="kmc-act">
+        <a class="kmc-btn" href="https://kmong.com/gig/916498" target="_blank" rel="noopener noreferrer">View on Kmong <span aria-hidden="true">→</span></a>
+        <a class="kmc-lnk" href="https://kmong.com/@%EC%83%9D%ED%99%9C%EC%9E%90%EB%8F%99%ED%99%94%EB%85%B8%ED%8A%B8" target="_blank" rel="noopener noreferrer">All services</a>
+      </div>
+    </aside>
+    <style>
+    .kmc{max-width:1080px;margin:26px auto 10px;padding:18px 20px;box-sizing:border-box;display:flex;gap:14px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#111c2e;border:1px solid #22304a;border-radius:16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif;text-align:left}
+    .kmc-in{flex:1 1 300px;min-width:0;text-align:left}
+    .kmc-tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#7dd3fc;background:rgba(125,211,252,.12);border-radius:999px;padding:3px 9px;margin-bottom:8px}
+    .kmc-t{margin:0 0 5px;font-size:15px;font-weight:700;line-height:1.45;color:#f1f5f9;letter-spacing:-.01em;text-align:left}
+    .kmc-d{margin:0;font-size:12.8px;line-height:1.6;color:#94a3b8;text-align:left}
+    .kmc-act{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+    .kmc-btn{display:inline-block;background:#f8fafc;color:#0b1220;text-decoration:none;font-size:13.5px;font-weight:700;padding:11px 16px;border-radius:10px;white-space:nowrap;transition:opacity .15s}
+    .kmc-btn:hover{opacity:.85}
+    .kmc-lnk{font-size:12.5px;color:#94a3b8;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+  
+    @media (max-width:560px){.kmc{padding:16px;margin:22px auto 8px}.kmc-t{font-size:14.2px}.kmc-act{width:100%}.kmc-btn{flex:1 1 auto;text-align:center}}
+    </style>
+    <!-- kmong-cta:end -->
+<footer class="site">
+  <div class="wrap">
+    <p>US Short-Term Rental Tax Loophole Checker · 2026–2027 rules · No sign-up, no data sent.</p>
+    <p><a href="https://looda0608-art.github.io/">All web tools</a> · <a href="https://looda0608-art.github.io/about.html">About</a> · <a href="https://looda0608-art.github.io/privacy.html">Privacy</a></p>
+  </div>
+</footer>
+
+<script src="engine.js?v=20261216191217"></script>
+<script src="app.js?v=20261216191217"></script>
+</body>
+</html>
