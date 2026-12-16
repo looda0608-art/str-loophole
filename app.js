@@ -131,7 +131,8 @@
       }
     } else if (r.qualified && r.pnl.loss <= 0) {
       big = 'STR loophole qualified — but this property shows ' + fmt(r.pnl.taxableIncome) + ' of taxable rental income';
-      sub = 'All three gates are met, but with this rent, expenses and depreciation there is no Year-1 loss to offset W-2 pay. Federal tax on the rental profit: ' + fmt(r.tax.savings > 0 ? 0 : -r.tax.savings) + ' check the inputs.';
+      sub = 'All three gates are met, but with this rent, expenses and depreciation there is no Year-1 loss to offset W-2 pay. ' +
+        'The rental profit of ' + fmt(r.pnl.taxableIncome) + ' is added to your other income and taxed at your marginal bracket ' + pct(r.tax.marginalBefore) + ' (state, NIIT and SE tax not modeled).';
       v.classList.add('warn');
     } else {
       v.classList.add('bad');
