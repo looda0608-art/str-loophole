@@ -25,7 +25,7 @@
 <meta name="twitter:title" content="Short-Term Rental Tax Loophole Checker (2026–2027)">
 <meta name="twitter:description" content="7-day rule + §280A personal use + 7 material participation tests + 100% bonus depreciation + §461(l) cap — check if your STR loss can offset W-2 pay.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070d17'/%3E%3Ctext x='16' y='23' font-size='17' font-weight='700' text-anchor='middle' fill='%234fd1c5' font-family='Arial,sans-serif'%3E%24%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=20261216191531">
+<link rel="stylesheet" href="style.css?v=20261217d">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,7 +41,7 @@
       "description": "Checks whether a short-term rental qualifies for the §469 STR loophole: average stay of 7 days or less (Treas. Reg. §1.469-1T(e)(3)(ii)(A)), no §280A personal-use residence, material participation under Temp. Reg. §1.469-5T(a) (spouse hours count), Year-1 100% bonus depreciation on cost-segregated components (OBBBA §70301), and the §461(l) excess business loss limit. Estimates the allowed loss and federal tax saving against W-2 income.",
       "isAccessibleForFree": true,
       "datePublished": "2026-12-16",
-      "dateModified": "2026-12-16",
+      "dateModified": "2026-12-17",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -146,7 +146,31 @@
           "name": "Do cleaner hours count against me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, under the 100-hour test. Test 3 requires more than 100 hours and at least as much as any other individual, including cleaners, co-hosts and managers — so a cleaner whose hours exceed yours can fail this test. If you qualify under another test (for example more than 500 hours, Test 1), the cleaner's hours do not matter."
+            "text": "Yes, under the 100-hour test. Test 3 requires more than 100 hours and at least as much as any other individual, including cleaners, co-hosts and managers — so a cleaner whose hours exceed yours can fail this test. The regulation says “not less than”, so an exact tie passes and one hour below fails. If you qualify under another test (for example more than 500 hours, Test 1), the cleaner's hours do not matter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the disallowed excess business loss lost forever?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. IRC §461(l) treats the disallowed excess as a net operating loss carryforward, and IRC §172 limits the NOL deduction in a later year to 80% of that year's taxable income computed before the NOL and before the §199A deduction. So the deduction is not lost, it is spread over later years and is worth less per dollar the longer it takes to use. The carryforward is claimed on Form 172 with the loss year attached."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does California allow the same 100% bonus depreciation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. California reads the Internal Revenue Code as of January 1, 2025 and R&TC §17250 provides that §168(k) “shall not apply”, so the FTB does not conform to the 100% bonus depreciation in OBBBA §70301. The cost-segregation components are still 5-, 7- and 15-year property on the California return, just without the first-year bonus, so California depreciation is spread over those lives and the California rental loss is smaller than the federal loss by the bonus amount. That difference is an addition to California income in the bonus year and a subtraction in later years."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens to the depreciation when I sell the property?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is recaptured. Depreciation taken on the 5-, 7- and 15-year cost-segregated property is §1245 gain taxed at ordinary rates when the property is sold at a gain, and depreciation on the 27.5-year building is unrecaptured §1250 gain taxed at up to 25%. The bonus deduction therefore moves depreciation forward rather than removing it; a sale a few years later can recapture more than the first-year saving."
           }
         },
         {
@@ -224,6 +248,7 @@
     <h1>Does your short-term rental really qualify for the <span class="hl">STR tax loophole</span>?</h1>
     <p class="lede">Three gates decide it: an average customer stay of <strong>7 days or less</strong>, personal use within the <strong>14-day / 10% limit</strong>, and <strong>material participation</strong> under one of seven tests. Clear all three and your Year-1 loss — supercharged by 100% bonus depreciation from cost segregation — can offset W-2 pay, up to the §461(l) cap.</p>
     <div class="hero-meta">
+      <span class="badge">2026-12-17 · v2</span>
       <span>✓ Average stay ≤ 7 days (Reg. §1.469-1T(e)(3)(ii)(A))</span>
       <span>✓ 7 material participation tests · spouse hours count</span>
       <span>✓ 100% bonus depreciation (OBBBA) + cost segregation</span>
@@ -333,7 +358,7 @@
           <label for="personalDays">Personal-use days <span class="dim">(you, family, guests below fair rent, swaps)</span></label>
           <input id="personalDays" type="number" min="0" max="366" step="1" value="10" inputmode="numeric">
         </div>
-        <p class="hint">Average stay = total rental days ÷ number of separate bookings. The 7-day rule is met at <strong>7.0 days or less</strong>. Personal use is tested against the greater of 14 days or 10% of days rented at fair value (here: <span id="thresholdHint">20</span> days).</p>
+        <p class="hint">Average stay = total rental days ÷ number of separate bookings. The 7-day rule is met at <strong>7.0 days or less</strong>. Personal use is tested against the greater of 14 days or 10% of days rented at fair value (here: <span id="thresholdHint">20</span> days). These are two separate rules with two separate statutes: the 7-day rule decides whether the unit is a “rental activity” at all, and the §280A limit decides whether your own use caps the deductions. Passing one does not satisfy the other, and failing either one is enough to lose the offset.</p>
       </div>
 
       <div class="card">
@@ -351,6 +376,7 @@
         <div class="field">
           <label for="otherMaxHours">Most hours by any other individual <span class="dim">(cleaner, co-host, manager)</span></label>
           <input id="otherMaxHours" type="number" min="0" step="5" value="60" inputmode="decimal">
+          <p class="hint">Test 3 needs more than 100 hours <em>and</em> at least as much participation as any other individual — a tie passes, one hour short fails. Cleaners, co-hosts and paid managers all count as “other” participation, and a spouse's hours count with yours (§469(h)(5)).</p>
         </div>
         <div class="field checkline">
           <label class="chk"><input type="checkbox" id="paidManager"> A paid property manager manages the activity</label>
@@ -427,6 +453,27 @@
 
   <div class="ad-slot" data-ad-slot="result" hidden></div>
 
+
+<section id="state" class="card">
+    <h2>Where the write-off goes next — the NOL, California, and the sale</h2>
+    <p class="lede">Three things sit behind the federal number above, and each one can make the real result smaller or later than the headline: the §461(l) excess becomes a net operating loss rather than a deduction this year, California does not follow the federal bonus depreciation at all, and the sale puts the depreciation back into income through recapture.</p>
+    <div class="tablewrap">
+      <table class="tbl" aria-label="§461(l) carryforward, California depreciation and recapture">
+        <thead><tr><th>Item</th><th>Amount</th></tr></thead>
+        <tbody id="stateBody"></tbody>
+      </table>
+    </div>
+    <p class="footnote" id="stateNote"></p>
+
+    <h3>1 &middot; The §461(l) excess is an NOL, not a refund</h3>
+    <p>Whatever the loss exceeds the threshold by is disallowed for the year — it does not offset W-2 pay at all. IRC §461(l) turns the disallowed amount into a net operating loss carryforward, and §172 then limits the NOL deduction in a later year to <strong>80% of that year’s taxable income</strong> computed before the NOL (and before the §199A deduction). Wages are not business income, so a big salary never raises the $256,000 / $512,000 threshold, and the carryforward is used on Form 172 with the loss year’s return attached. Two things follow: the offset is spread over several years rather than landing in one, and it is worth less per dollar the longer it takes.</p>
+
+    <h3>2 &middot; California does not allow the bonus — your state loss is smaller</h3>
+    <p>California reads the Internal Revenue Code as of January 1, 2025, and R&amp;TC §17250 provides that §168(k) “shall not apply”; the FTB’s own summary of P.L. 119-21 §70301 records no conformity. The cost-seg components are still 5-, 7- and 15-year property on the California return, they just do not get the first-year bonus, so California depreciation is spread over those lives and the California rental loss is smaller than the federal one by the bonus amount. The difference is an addition to California income in the bonus year and a subtraction in later years, and California basis ends up higher, which reduces the California gain on sale. States that do conform (or that conform in part) change the number again — the federal figure here is not a state figure.</p>
+
+    <h3>3 &middot; The sale recaptures what the bonus front-loaded</h3>
+    <p>Selling at a gain brings the depreciation back: the bonus and cost-seg depreciation on 5/7/15-year property is §1245 gain taxed at ordinary rates, and the building depreciation is unrecaptured §1250 gain taxed at up to 25%. A $120,000 bonus deduction does not save $120,000 of tax forever — it moves depreciation forward, and the recapture in the sale year can be larger than the saving in the purchase year. Model the whole hold period, not just Year 1, before ordering a cost segregation study.</p>
+  </section>
 
 <section id="rules" class="rules card">
     <h2>2026–2027 rules used in this calculator</h2>
@@ -535,7 +582,16 @@
       <p>It depends on the property and the basis. A study shifts part of the building's depreciation to shorter-lived components and, with 100% bonus depreciation, deducts those components in the year the property is placed in service. It costs a few thousand dollars, does not increase total depreciation over the asset's life, and part of the benefit is recaptured on sale. Run the numbers with and without bonus depreciation before ordering a study.</p>
     </details>
   <details><summary>Do cleaner hours count against me?</summary>
-    <p>Yes, under the 100-hour test. Test 3 requires more than 100 hours and at least as much as any other individual, including cleaners, co-hosts and managers — so a cleaner whose hours exceed yours can fail this test. If you qualify under another test (for example more than 500 hours, Test 1), the cleaner's hours do not matter.</p>
+    <p>Yes, under the 100-hour test. Test 3 requires more than 100 hours and at least as much as any other individual, including cleaners, co-hosts and managers — so a cleaner whose hours exceed yours can fail this test. The regulation says “not less than”, so an exact tie passes and one hour short fails. If you qualify under another test (for example more than 500 hours, Test 1), the cleaner's hours do not matter.</p>
+  </details>
+  <details><summary>Is the disallowed excess business loss lost forever?</summary>
+    <p>No. IRC §461(l) treats the disallowed excess as a net operating loss carryforward, and IRC §172 limits the NOL deduction in a later year to <strong>80% of that year's taxable income</strong> computed before the NOL and before the §199A deduction. So the deduction is not lost, it is spread over later years and is worth less per dollar the longer it takes to use. The carryforward is claimed on Form 172 with the loss year attached, and the calculator shows the amount and the 80% cap at your current income.</p>
+  </details>
+  <details><summary>Does California allow the same 100% bonus depreciation?</summary>
+    <p>No. California reads the Internal Revenue Code as of January 1, 2025 and R&amp;TC §17250 provides that §168(k) “shall not apply”, so the FTB does not conform to the 100% bonus depreciation in OBBBA §70301. The cost-segregation components are still 5-, 7- and 15-year property on the California return, just without the first-year bonus, so California depreciation is spread over those lives and the California rental loss is smaller than the federal one by the bonus amount. That difference is an addition to California income in the bonus year and a subtraction in later years, and the higher California basis reduces the California gain on sale.</p>
+  </details>
+  <details><summary>What happens to the depreciation when I sell the property?</summary>
+    <p>It is recaptured. Depreciation taken on the 5-, 7- and 15-year cost-segregated property is §1245 gain taxed at ordinary rates when the property is sold at a gain, and depreciation on the 27.5-year building is unrecaptured §1250 gain taxed at up to 25%. The bonus deduction therefore moves depreciation forward rather than removing it; a sale a few years later can recapture more than the first-year saving. Model the hold period, not just Year 1.</p>
   </details>
   <details><summary>What if average stay is over 7 days?</summary>
     <p>Then the rental activity is not treated as a non-rental activity under the 7-day rule, so this path to offset W-2 income generally fails. One long winter booking can pull the annual average above 7 days and fail the test for the whole year.</p>
@@ -581,6 +637,22 @@
   </section>
 
 </main>
+
+  <details class="updatelog">
+    <summary>Update log — v2, 2026-12-17</summary>
+    <ul>
+      <li><strong>v2 · 2026-12-17</strong> — The 7-day rule and the §280A personal-use limit are now stated as two independent statutes rather than one combined test, with the “at least as much participation as any other individual” prong of Test 3 explained (cleaners, co-hosts and managers included; a tie passes). New section on the §461(l) excess becoming an NOL with the 80%-of-taxable-income limit, on California not conforming to §168(k) (R&amp;TC §17250) so the state loss is smaller, and on §1245 / §1250 recapture when the property is sold. Profitable rental years now show the federal tax they cost as well as loss years showing the saving. Mobile sticky verdict bar added.</li>
+      <li><strong>v1 · 2026-12-16</strong> — First release: three-gate check, seven material participation tests, Year-1 100% bonus depreciation from cost segregation, §461(l) cap.</li>
+    </ul>
+  </details>
+
+  <div id="stickyVerdict" class="sticky-verdict" hidden>
+    <button type="button" id="stickyBtn" class="sticky-in" aria-label="Go to the full result">
+      <span class="sv-k">VERDICT</span>
+      <span class="sv-v" id="stickyText">—</span>
+      <span class="sv-go">Details ↓</span>
+    </button>
+  </div>
 
 <!-- ideabox:start -->
 <aside class="idb" aria-label="Request a tool · Report a problem">
@@ -666,7 +738,7 @@
   </div>
 </footer>
 
-<script src="engine.js?v=20261216191531"></script>
-<script src="app.js?v=20261216191531"></script>
+<script src="engine.js?v=20261217d"></script>
+<script src="app.js?v=20261217d"></script>
 </body>
 </html>

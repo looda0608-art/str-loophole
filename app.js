@@ -132,7 +132,8 @@
     } else if (r.qualified && r.pnl.loss <= 0) {
       big = 'STR loophole qualified — but this property shows ' + fmt(r.pnl.taxableIncome) + ' of taxable rental income';
       sub = 'All three gates are met, but with this rent, expenses and depreciation there is no Year-1 loss to offset W-2 pay. ' +
-        'The rental profit of ' + fmt(r.pnl.taxableIncome) + ' is added to your other income and taxed at your marginal bracket ' + pct(r.tax.marginalBefore) + ' (state, NIIT and SE tax not modeled).';
+        'The rental profit of ' + fmt(r.pnl.taxableIncome) + ' is added to your other income and costs ' + fmt(r.tax.profitTax) +
+        ' of federal income tax at your marginal bracket ' + pct(r.tax.marginalBefore) + ' (state, NIIT and SE tax not modeled).';
       v.classList.add('warn');
     } else {
       v.classList.add('bad');
@@ -157,6 +158,21 @@
     }
     $('#verdictBig').textContent = big;
     $('#verdictSub').textContent = sub;
+
+    /* one-line answer for the mobile sticky bar */
+    var sv = $('#stickyText');
+    if (sv) {
+      if (r.qualified && r.pnl.loss > 0) {
+        sv.textContent = 'Qualified — ' + fmt(r.allowedLoss) + ' loss offsets W-2, ' + fmt(r.tax.savings) + ' federal tax saved';
+      } else if (r.qualified) {
+        sv.textContent = 'Qualified — no Year-1 loss; ' + fmt(r.pnl.taxableIncome) + ' rental income costs ' + fmt(r.tax.profitTax);
+      } else {
+        var why = !r.sevenDay.pass ? 'stay ' + num2(inp.avgStay) + 'd > 7'
+          : r.personalUse.residence ? 'personal use ' + inp.personalDays + 'd > ' + num2(r.personalUse.threshold)
+            : 'no material participation (' + r.materialParticipation.combinedHours + 'h)';
+        sv.textContent = 'Not qualified — ' + why + ' · ' + fmt(r.pnl.loss) + ' loss suspended';
+      }
+    }
     var th = $('#thresholdHint');
     if (th) th.textContent = Math.round(r.personalUse.threshold * 10) / 10;
 
@@ -226,6 +242,7 @@
     row('Taxable rental income (loss)', (r.pnl.taxableIncome < 0 ? '−' : '') + fmt(Math.abs(r.pnl.taxableIncome)), 'hl');
     row('§461(l) excess business loss threshold (' + inp.year + ', ' + E.FILING_LABEL[inp.status] + ')', fmt(r.ebl.threshold), 'sub-row');
     row('Excess business loss disallowed → NOL carryforward', fmt(r.disallowedEBL), r.disallowedEBL > 0 ? 'hl' : 'sub-row');
+    row('NOL usable in the next year — 80% of taxable income (' + fmt(r.nol.nextYearIncomeCap) + ' at this income)', fmt(r.nol.usableNextYear), r.disallowedEBL > 0 ? 'sub-row' : 'sub-row');
     row('Loss allowed to offset W-2 / other income this year', fmt(r.allowedLoss), 'win');
     row('Suspended passive loss (Form 8582 carryforward)', fmt(r.suspendedLoss), r.suspendedLoss > 0 ? 'sub-row' : 'sub-row');
     row('W-2 wages + other business income', fmt(inp.wages + inp.otherBiz), 'sub-row');
@@ -235,7 +252,27 @@
     row('Federal income tax before', fmt(r.tax.taxBefore));
     row('Federal income tax after', fmt(r.tax.taxAfter), 'hl');
     row('Federal tax saved this year', fmt(r.tax.savings), 'win');
+    row('Federal tax on a profitable rental year (same bracket table)', fmt(r.tax.profitTax), r.tax.profitTax > 0 ? 'hl' : 'sub-row');
+    row('California proxy — Year-1 depreciation without the §168(k) bonus', fmt(r.stateView.caDep), 'sub-row');
+    row('California proxy — Year-1 rental loss', fmt(r.stateView.caLoss), 'sub-row');
+    row('Recapture on sale — §1245 ordinary (§168(k) + cost seg)', fmt(r.recapture.section1245), 'sub-row');
+    row('Recapture on sale — unrecaptured §1250 gain (25% max)', fmt(r.recapture.section1250), 'sub-row');
     $('#detailBody').innerHTML = d;
+
+    /* state conformity + exit-tax card */
+    if ($('#stateBody')) {
+      $('#stateBody').innerHTML = [
+        ['Federal Year-1 depreciation (100% bonus on the cost-seg basis)', fmt(r.depreciation.totalDep)],
+        ['California Year-1 depreciation (same lives, no bonus)', fmt(r.stateView.caDep)],
+        ['Federal Year-1 loss / California Year-1 loss', fmt(r.pnl.loss) + ' / ' + fmt(r.stateView.caLoss)],
+        ['California addition in the bonus year (difference)', fmt(r.stateView.extraFederalLoss)],
+        ['§1245 recapture if sold at a gain (ordinary rates)', fmt(r.recapture.section1245)],
+        ['Unrecaptured §1250 gain (up to 25%)', fmt(r.recapture.section1250)]
+      ].map(function (row) {
+        return '<tr><td>' + row[0] + '</td><td>' + row[1] + '</td></tr>';
+      }).join('');
+      $('#stateNote').textContent = r.stateView.note + ' Sale year: ' + r.recapture.note;
+    }
 
     // why cards
     var cards = [];
@@ -270,7 +307,18 @@
         ') to 5/7/15-year property, deductible in full in Year 1 at 100% bonus (property acquired after Jan 19, 2025). Without it, Year-1 depreciation would be only ' +
         fmt(r.whatIf.depNoBonus) + ' and the loss ' + fmt(r.whatIf.lossNoBonus) + ' — versus ' + fmt(r.pnl.loss) + ' now.'
     });
-    $('#why').innerHTML = cards.slice(0, 4).map(function (c) {
+    cards.push({
+      t: 'Gate 1 and Gate 2 are separate rules, not one test',
+      d: 'The 7-day rule (Reg. §1.469-1T(e)(3)(ii)(A)) decides only whether the unit counts as a “rental activity” for §469. The §280A limit is a different question asked by a different statute: whether your own personal use makes the unit a residence, capping deductions at rental income. Passing one does not satisfy the other — a 4-day average stay still loses the whole deduction at personal-use day 21, and 200 rental days with no personal use still stays passive when nobody materially participates.'
+    });
+    cards.push({
+      t: '“At least as much as any other individual” is the sharp edge',
+      d: (r.participation.atLeastAsMuchAsAnyone
+        ? 'Your ' + r.participation.combined + ' combined hours (spouse included) are at least the ' + r.participation.largestOther + ' h of the largest other individual, so Test 3’s second prong is met by ' + r.participation.marginHours + ' h. One cleaner or co-host hour above your total flips it. '
+        : 'Your ' + r.participation.combined + ' combined hours are ' + Math.abs(r.participation.marginHours) + ' h short of the largest other individual (' + r.participation.largestOther + ' h), so Test 3 fails even though you are over 100 hours. Test 1 (>500 h) or Test 5 (5 of the prior 10 years) is then the only realistic route.') +
+        ' The regulation says “not less than”, so a tie passes; the hours of cleaners, co-hosts and managers all count as someone else’s participation, and keeping a contemporaneous log is what proves the split.'
+    });
+    $('#why').innerHTML = cards.slice(0, 6).map(function (c) {
       return '<div class="whycard"><div class="t">' + esc(c.t) + '</div><div class="d">' + esc(c.d) + '</div></div>';
     }).join('');
 
@@ -305,6 +353,14 @@
     L.push('Year-1 depreciation: ' + fmt(r.depreciation.totalDep) + ' (bonus ' + fmt(r.depreciation.bonusDep) + ' + building ' + fmt(r.depreciation.regularDep) + ')');
     L.push('Year-1 rental ' + (r.pnl.taxableIncome < 0 ? 'loss' : 'income') + ': ' + fmt(Math.abs(r.pnl.taxableIncome)));
     L.push('Loss allowed vs. W-2: ' + fmt(r.allowedLoss) + ' · suspended ' + fmt(r.suspendedLoss) + ' · §461(l) carryforward ' + fmt(r.disallowedEBL));
+    if (r.disallowedEBL > 0) {
+      L.push('§461(l) NOL carryforward ' + fmt(r.nol.amount) + ' · usable next year up to 80% of taxable income (' + fmt(r.nol.usableNextYear) + ' at this income)');
+    }
+    if (r.pnl.taxableIncome > 0 && r.tax.profitTax > 0) {
+      L.push('Federal tax on the profitable rental year: ' + fmt(r.tax.profitTax));
+    }
+    L.push('California proxy (no §168(k) bonus, R&TC §17250): Year-1 depreciation ' + fmt(r.stateView.caDep) + ' · loss ' + fmt(r.stateView.caLoss));
+    L.push('Recapture on sale: §1245 ' + fmt(r.recapture.section1245) + ' at ordinary rates · unrecaptured §1250 ' + fmt(r.recapture.section1250) + ' at up to 25%');
     L.push('Federal tax saved: ' + fmt(r.tax.savings) + ' (' + pct(r.tax.effRate) + ' of the loss · marginal ' + pct(r.tax.marginalBefore) + ' → ' + pct(r.tax.marginalAfter) + ')');
     L.push('⇒ ' + (r.qualified ? 'STR LOOPHOLE QUALIFIED' : 'NOT QUALIFIED'));
     L.push('Estimate only, not tax advice · ' + location.origin + '/str-loophole/');
@@ -411,9 +467,29 @@
     if (sync !== false) syncUrl(raw);
   }
 
+  /* ----------------------------------------------------------- mobile sticky verdict */
+  function initSticky() {
+    var bar = $('#stickyVerdict'), target = $('#verdict'), btn = $('#stickyBtn');
+    if (!bar || !target) return;
+    document.body.classList.add('has-sticky');
+    function update() {
+      if (!window.matchMedia('(max-width:760px)').matches) { bar.hidden = true; return; }
+      var box = target.getBoundingClientRect();
+      var visible = box.top < window.innerHeight - 90 && box.bottom > 80;
+      bar.hidden = visible;
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+    if (btn) btn.addEventListener('click', function () {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
   function init() {
     applyInput(fromQuery());
     recalc(false);
+    initSticky();
     $$('#calculator input, #calculator select').forEach(function (el) {
       el.addEventListener('input', function () { recalc(); });
       el.addEventListener('change', function () { recalc(); });

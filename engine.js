@@ -340,6 +340,14 @@
     var taxAfter = bracketTax(inp.year, inp.status, newTaxable);
     var savings = taxBefore - taxAfter;
 
+    /* A year whose rental is profitable is taxed too — the loss side and the
+       profit side of the same activity must use the same bracket table. */
+    var profit = Math.max(0, taxableIncome);
+    var profitTax = 0;
+    if (profit > 0 && mode === 'nonpassive') {
+      profitTax = bracketTax(inp.year, inp.status, Math.max(0, inp.wages + inp.otherBiz + profit - std)) - taxBefore;
+    }
+
     // Excluded §280A(g) income case: rental result is ignored for tax
     if (mode === 'minimal-rental') {
       taxAfter = taxBefore;
@@ -392,9 +400,40 @@
         newTaxable: newTaxable,
         taxAfter: taxAfter,
         savings: savings,
+        profitTax: profitTax,
         effRate: effRate,
         marginalBefore: marginalRate(inp.year, inp.status, baseTaxable),
         marginalAfter: marginalRate(inp.year, inp.status, newTaxable)
+      },
+      /* §461(l) disallowance is not lost: it becomes an NOL carryforward, and
+         §172 limits an NOL deduction to 80% of taxable income in the later year. */
+      nol: {
+        amount: disallowedEBL,
+        nextYearIncomeCap: 0.8 * baseTaxable,
+        usableNextYear: Math.min(disallowedEBL, 0.8 * baseTaxable),
+        carriedFurther: Math.max(0, disallowedEBL - Math.min(disallowedEBL, 0.8 * baseTaxable))
+      },
+      /* California (and the other non-conforming states) do not follow §168(k):
+         the cost-seg components are depreciated on their own MACRS lives without
+         the first-year bonus. The proxy here is the same as electing out of bonus. */
+      stateView: {
+        caBonusConforms: false,
+        caDep: depNoBonus,
+        caLoss: lossNoBonus,
+        extraFederalLoss: Math.max(0, loss - lossNoBonus),
+        note: 'California reads the IRC as of January 1, 2025 and R&TC §17250 provides that §168(k) “shall not apply” (FTB, Summary of Federal Income Tax Changes, P.L. 119-21 §70301: no conformity). The same cost-seg components are still 5/7/15-year property on the California return, just without the first-year bonus.'
+      },
+      recapture: {
+        section1245: dep.bonusDep + dep.costSegRegular,
+        section1250: dep.regularDep,
+        rate1250: 0.25,
+        note: 'On a sale, the bonus and cost-seg depreciation comes back first as ordinary §1245 recapture, and the building depreciation as unrecaptured §1250 gain taxed at up to 25%. The write-off moves depreciation forward; it does not delete it.'
+      },
+      participation: {
+        combined: mp.combinedHours,
+        largestOther: inp.otherMaxHours,
+        atLeastAsMuchAsAnyone: mp.combinedHours >= inp.otherMaxHours,
+        marginHours: mp.combinedHours - inp.otherMaxHours
       },
       whatIf: {
         hoursToTest1: hoursToTest1,
