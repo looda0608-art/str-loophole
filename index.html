@@ -162,6 +162,38 @@
   ]
 }
 </script>
+<style id="dens-css">
+.dens-answer{max-width:1080px;margin:18px auto 0;padding:14px 18px;border-left:4px solid #2563eb;border-radius:12px;background:rgba(37,99,235,.08);line-height:1.6;font-size:15.5px}
+.dens-answer p{margin:0 0 8px}
+.dens-answer p:last-child{margin-bottom:0}
+.dens-answer .dens-no{font-size:14.2px;opacity:.92}
+.dens-block{max-width:1080px;margin:26px auto 0;padding:20px 22px;box-sizing:border-box;border:1px solid rgba(127,127,127,.35);border-radius:16px;background:rgba(127,127,127,.06)}
+.dens-block h2{margin:0 0 10px;font-size:22px;line-height:1.3}
+.dens-block h3{margin:18px 0 6px;font-size:16.5px}
+.dens-block p,.dens-block li{font-size:14.8px;line-height:1.62}
+.dens-block ul{padding-left:20px;margin:6px 0 10px}
+.dens-block a{text-decoration:underline;text-underline-offset:2px}
+.dens-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 4px}
+.dens-tbl{width:100%;border-collapse:collapse;font-size:13.8px;line-height:1.45;min-width:560px}
+.dens-tbl th,.dens-tbl td{border:1px solid rgba(127,127,127,.35);padding:7px 9px;text-align:left;vertical-align:top}
+.dens-tbl thead th{background:rgba(127,127,127,.14);font-weight:700;white-space:nowrap}
+.dens-tbl tr:nth-child(even) td{background:rgba(127,127,127,.04)}
+.dens-note{font-size:12.6px;opacity:.72;margin:4px 0 0}
+.dens-src{font-size:13.6px;line-height:1.7;margin:10px 0 0}
+.dens-src a{text-decoration:underline;text-underline-offset:2px}
+.dens-assume{max-width:1080px;margin:26px auto 0;padding:16px 20px;box-sizing:border-box;border:1px dashed rgba(127,127,127,.55);border-radius:14px;background:rgba(127,127,127,.05);font-size:13.8px;line-height:1.6}
+.dens-assume h2{font-size:16px;margin:0 0 6px}
+.dens-assume ul{margin:4px 0 0;padding-left:20px}
+.dens-assume li{margin:0 0 3px}
+.dens-more{max-width:1080px;margin:26px auto 0;padding:0 0 4px;font-size:14.8px;line-height:1.7}
+.dens-more h2{font-size:18px;margin:0 0 6px}
+.dens-more a{text-decoration:underline;text-underline-offset:2px}
+.ad-slot{margin:26px auto;clear:both;text-align:center;max-width:1080px}
+.ad-slot[hidden]{display:none}
+.ad-slot:not([hidden]){min-height:280px}
+@media(max-width:600px){.ad-slot:not([hidden]){min-height:250px}}
+@media(max-width:560px){.dens-block{padding:16px 14px}.dens-answer{padding:12px 14px}}
+</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -169,6 +201,7 @@
   gtag('js', new Date());
   gtag('config', 'G-T49T0RE5WC');
 </script>
+
 </head>
 <body>
 <header class="topbar">
@@ -198,6 +231,12 @@
       <span>✓ No sign-up · nothing leaves your browser</span>
     </div>
   </section>
+
+<section class="dens-answer" aria-label="Short answer">
+  <p><strong>Short answer.</strong> Three gates decide it, and all three must pass. (1) <strong>Average customer stay of 7 days or less</strong> (Treas. Reg. &sect;1.469-1T(e)(3)(ii)(A)). (2) <strong>Personal use</strong> no more than the greater of 14 days or 10% of days rented at fair rent (IRC &sect;280A(d)(1)). (3) <strong>Material participation</strong> under one of the seven tests in Temp. Reg. &sect;1.469-5T(a) &mdash; usually more than 100 hours and at least as much as any other individual (Test 3) or more than 500 hours (Test 1); a spouse&rsquo;s hours count (&sect;469(h)(5)). Clear all three and a cost segregation study&rsquo;s 100% bonus depreciation can offset W-2 pay, up to the <strong>&sect;461(l) cap of $256,000 single / $512,000 joint</strong> for 2026 ($264,000 / $528,000 for 2027).</p>
+  <p class="dens-no"><strong>Don&rsquo;t use this calculator if</strong> you are a real estate professional, the loss exceeds the &sect;461(l) threshold and you need NOL carryforward modeling, or you need state conformity, NIIT, AMT or at-risk basis modeled &mdash; this is federal income tax only.</p>
+</section>
+<div class="ad-slot" data-ad-slot="top" hidden></div>
 
   <section id="calculator" class="calc" aria-labelledby="calcTitle">
     <h2 id="calcTitle">Your numbers</h2>
@@ -386,7 +425,10 @@
     </div>
   </section>
 
-  <section id="rules" class="rules card">
+  <div class="ad-slot" data-ad-slot="result" hidden></div>
+
+
+<section id="rules" class="rules card">
     <h2>2026–2027 rules used in this calculator</h2>
     <div class="tablewrap">
       <table class="tbl">
@@ -427,7 +469,38 @@
     </ul>
   </section>
 
-  <section id="faq" class="faq card">
+  <section class="dens-block" id="traps" aria-labelledby="trapsTitle">
+  <h2 id="trapsTitle">Three gate failures that quietly kill the loophole</h2>
+  <h3>1 &middot; One booking can fail the whole year</h3>
+  <p>120 rental days over 18 bookings is a 6.67-day average &mdash; passes. Add one 21-day winter booking and it becomes
+  141 days &divide; 19 bookings = <strong>7.42 days</strong>: over the 7-day line, so the unit is a rental activity for the
+  entire year and the loss is passive.</p>
+  <h3>2 &middot; The cleaner who works more hours than you</h3>
+  <p>You log 140 hours; the cleaner logs 160. Test 3 fails because you must have <em>at least as much as</em> any other
+  individual &mdash; cleaners included. You would need Test 1 (more than 500 hours) or another of the seven tests.</p>
+  <h3>3 &middot; Day 21 of personal use caps the deduction</h3>
+  <p>Rented 200 days in the year? The personal-use limit is the greater of 14 days or 10% &times; 200 = 20 days. A 21st
+  personal-use day turns the unit into a residence under &sect;280A(d)(1), and &sect;280A(c)(5) caps deductions at rental
+  income &mdash; a $60,000 loss can no longer touch W-2 pay.</p>
+  <h3>The three gates and the cap at a glance</h3>
+  <div class="dens-scroll">
+  <table class="dens-tbl">
+    <thead><tr><th>Gate</th><th>Authority</th><th>Pass line</th><th>If you fail</th></tr></thead>
+    <tbody>
+      <tr><td>1 &middot; Average stay</td><td>Treas. Reg. &sect;1.469-1T(e)(3)(ii)(A)</td><td>7 days or less (total rental days &divide; bookings)</td><td>Rental activity &rarr; passive loss; only the &sect;469(i) $25,000 allowance, phased out $100k&ndash;$150k MAGI</td></tr>
+      <tr><td>2 &middot; Personal use</td><td>IRC &sect;280A(d)(1), (c)(5)</td><td>14 days or 10% of days rented, whichever is greater</td><td>Unit is a residence; deductions capped at rental income</td></tr>
+      <tr><td>3 &middot; Material participation</td><td>Temp. Reg. &sect;1.469-5T(a); &sect;469(h)(5)</td><td>Any 1 of 7 tests &mdash; e.g. 500 h+, or 100 h+ and &ge; any other person</td><td>Passive loss suspended and carried forward</td></tr>
+      <tr><td>Cap &middot; Excess business loss</td><td>IRC &sect;461(l)</td><td>2026: $256,000 single / $512,000 joint</td><td>Excess disallowed this year, carried forward as an NOL</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="dens-note">Personal-use days: you, family, guests paying below fair rent and swaps count; repair days do not. Spouse hours are combined under &sect;469(h)(5) even when filing separately.</p>
+  <p>Weighing the cost-seg write-off against the rest of your return? See the
+  <a href="https://loodatools.com/qbi-bonus-depreciation/">QBI &times; 100% bonus depreciation calculator</a> and
+  <a href="https://loodatools.com/cliffmap/">CliffMap</a> for the cliffs the extra income crosses.</p>
+</section>
+
+<section id="faq" class="faq card">
     <h2>Frequently asked questions</h2>
     <details open>
       <summary>What is the short-term rental (STR) tax loophole?</summary>
@@ -481,9 +554,22 @@
       <li>IRS Publication 527, Publication 946 — 27.5-year residential rental property, straight line, mid-month convention; §1245 / §1250 depreciation recapture.</li>
     </ul>
     <p class="disclaimer">This tool provides general information and estimates for educational purposes only. It is not tax, legal or accounting advice. The short-term rental loophole is a facts-and-circumstances position the IRS challenges regularly — consult a qualified tax professional before acting.</p>
+  
+<p class="dens-src"><strong>Official sources:</strong> <a href="https://www.irs.gov/publications/p925" target="_blank" rel="noopener nofollow">IRS Publication 925</a> · <a href="https://www.irs.gov/publications/p527" target="_blank" rel="noopener nofollow">IRS Publication 527</a> · <a href="https://www.irs.gov/publications/p946" target="_blank" rel="noopener nofollow">IRS Publication 946</a> · <a href="https://www.law.cornell.edu/uscode/text/26/469" target="_blank" rel="noopener nofollow">IRC &sect;469</a> · <a href="https://www.law.cornell.edu/uscode/text/26/280A" target="_blank" rel="noopener nofollow">IRC &sect;280A</a> · <a href="https://www.law.cornell.edu/cfr/text/26/1.469-5T" target="_blank" rel="noopener nofollow">Temp. Reg. &sect;1.469-5T</a> · <a href="https://www.irs.gov/pub/irs-drop/n-26-11.pdf" target="_blank" rel="noopener nofollow">IRS Notice 2026-11</a> · <a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" target="_blank" rel="noopener nofollow">Rev. Proc. 2025-32</a> · <a href="https://www.irs.gov/pub/irs-drop/rp-26-35.pdf" target="_blank" rel="noopener nofollow">Rev. Proc. 2026-35</a></p>
   </section>
 
-  <section class="more" aria-labelledby="moreTitle">
+  <div class="dens-assume">
+  <h2>Assumptions &amp; limitations</h2>
+  <ul>
+    <li><strong>Tax year:</strong> 2026 or 2027 federal tables (Rev. Proc. 2025-32; Rev. Proc. 2026-35). Federal income tax only.</li>
+    <li><strong>Standard deduction</strong> is applied automatically ($32,200 MFJ / $16,100 single for 2026; $33,200 / $16,600 for 2027); itemized deductions are not modeled.</li>
+    <li><strong>State income tax, NIIT, self-employment tax, AMT and credits are not included</strong>; state conformity to bonus depreciation varies.</li>
+    <li>Assumes a qualified cost segregation study supports the cost-seg % and that you are at risk with enough basis for the loss.</li>
+    <li>Depreciation is recaptured on sale (&sect;1245 ordinary rates; unrecaptured &sect;1250 gain up to 25%). Educational estimate, not tax or legal advice.</li>
+  </ul>
+</div>
+
+<section class="more" aria-labelledby="moreTitle">
     <h2 id="moreTitle">More free US tax calculators</h2>
     <div class="moregrid">
       <a href="https://loodatools.com/qbi-bonus-depreciation/">↘ QBI × 100% Bonus Depreciation — Dec vs Jan Equipment Purchase</a>
