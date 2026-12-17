@@ -14,3 +14,26 @@ Live: https://loodatools.com/str-loophole/
 - `tests/make_og.py` — 1200×675 OG image render
 
 Not tax advice.
+
+---
+
+## Live tool & hubs
+
+**https://loodatools.com/str-loophole/** — free, no sign-up. Every calculation runs in your browser: property, income and participation figures are never uploaded or stored on a server.
+
+Part of [LoodaTools](https://loodatools.com/) — free, browser-local calculators and file tools. [English hub](https://loodatools.com/en/) · [한국어 허브](https://loodatools.com/) · [About](https://loodatools.com/about.html) · [Privacy](https://loodatools.com/privacy.html)
+
+## Related calculators
+
+| Calculator | Live | What it pairs with |
+|---|---|---|
+| QBI × bonus depreciation | https://loodatools.com/qbi-bonus-depreciation/ | the depreciation side of the same Year-1 loss |
+| Tax-loss harvesting | https://loodatools.com/tax-harvest/ | other ways to offset the same ordinary income |
+| LLC vs S-Corp (SCorpSwitch) | https://loodatools.com/scorpswitch/ | how the rental profit is held |
+| CliffMap — every 2026 federal tax cliff | https://loodatools.com/cliffmap/ | where the §461(l) cap and surtaxes sit |
+
+## Keywords
+
+**English:** short-term rental tax loophole, STR loophole 2026, 7-day rule section 469, material participation 7 tests, section 280A 14-day rule, cost segregation bonus depreciation, real estate professional status, Airbnb tax calculator, no sign-up tax calculator
+
+**한국어:** 단기임대 세금 루프홀, 7일 룰 469조, 물적 참여 테스트, 에어비앤비 세금 계산, 코스트 세그리게이션, 보너스 감가상각, 무가입 계산기
